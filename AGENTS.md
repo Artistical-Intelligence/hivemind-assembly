@@ -1,42 +1,91 @@
 # Hivemind Assembly development
 
-## Token use: fewer requests, long chains to agents (owner directive, 11 November 2026)
+## Token use and workflow lessons (owner directive 11 November 2026; updated 7 December 2026)
+
+Owner, 7 December 2026: "Look at RE-Wiz's agents files and take what is applicable in terms of workflows, lessons,
+and cost savings and apply it to HA." The rules below are RE-Wizard's measured lessons (its `AGENTS.md` "Working
+cheaply", `CLAUDE.md` checklist and `Research/Continuation/WORKFLOW_EFFICIENCY.md`), kept where they fit HA. They
+govern every authorized HA task; they do not lift the HA pause or any gate below. Provider settings (models,
+effort, agent limits) are in the provider file (`CLAUDE.md` for Claude).
 
 Every request an assistant makes re-sends its whole context: the app's instructions, every tool description and
 the conversation so far. Cached, that is cheap per request, but it is most of the cost over a long session.
 - **Fewer, bigger steps; never poll.** Batch independent commands, reads and checks into one request (one shell
   call doing several things, several tool calls sent together). Whoever waits does it inside one blocking call (a
   background command, `collect --wait`) and reports once.
-- **Agents.** The coordinator keeps decisions, not steps. A long chain (more than about three dependent steps:
-  build, test, fix, retest; scanning many files; a release pipeline; a decode-and-rerun loop) goes to one agent,
-  briefed once with the goal, the files to read first (paths, not contents), the rules and a report limit.
-  Follow-ups on the same work resume the same agent; start a new one for new work or when the old context is very
-  large. Clerical chains (collecting results, releases, records) go to a script first and a cheaper model second.
+- **Short calls, so the cache holds (RE-Wizard usage review, 6 December 2026: calls over 4 minutes re-billed whole
+  contexts, 40% of all use).** An agent's shell call never runs longer than 240 seconds. A longer run starts
+  detached (`nohup <command> > LOG 2>&1 &`) with output to a log file, and is waited for in bounded rounds of at
+  most 230 seconds each. After 10 such rounds on one run, the agent writes its resume note, reports
+  `WAITING: <run>` and stops; a script or a cheap waiting step takes over, never the writer.
+- **Agents.** The coordinator keeps decisions, not steps, and does no reading, checking or writing itself. A long
+  chain (more than about three dependent steps: build, test, fix, retest; scanning many files; a release
+  pipeline; a decode-and-rerun loop) goes to one agent, briefed once with the goal, the files to read first
+  (paths, not contents), the rule sections that apply (cited by path and heading, never restated from memory)
+  and a report limit. Similar items go together to one agent or one tool run.
+- **Resume or start fresh by cost.** Resume an agent only within 5 minutes of its last step or while its context
+  is under 100,000 tokens; otherwise start a fresh agent from its check packet and resume note (a late resume
+  re-bills the whole context). An agent past about 120 tool calls updates its resume note at its next pushed
+  commit and returns `RELAY`; a fresh agent continues (each step costs more as the context grows).
+- **Tools before AI.** A step done by hand twice becomes a repository script (one-line result, full output to a
+  file). Clerical chains (collecting results, releases, records) go to a script first and a cheaper model
+  second; verify clerical output with a command (a hash, a diff, `git ls-remote`), not by reading it.
+- **Read slices.** Search first, then read only the matching lines: one function, one diff hunk, the first
+  failure. Never print a whole log, listing or file.
 - **Only what changed, for every change (the default, not a special lane).** Run only the tests that cover the changed
   code; the full suite only when shared foundations change (runner, path handling, Python or toolchain version) or the
   affected tests cannot be identified. The checker reads only the change. One record line per change (what, commit,
-  verdict, test result). Briefs name only the sections and files an agent needs. One agent runs the whole chain and
-  the checker starts the moment the code is pushed. Estimates come from measured times only. Anything more is the
+  verdict, test result). One agent runs the whole chain and the checker starts the moment the code is pushed.
+  A run of the same files (same blob hashes) is never repeated; reuse its recorded result. Anything more is the
   exception, with a one-line reason in the report.
+- **Size the check to the risk.** Full independent check: code that runs, downloads or deletes on a user's
+  machine, security and credential handling, merges into `main`, and anything released. Short review (one reader,
+  the diff and the tests): documents, records, tests-only changes and read-only tools. When in doubt, the full
+  check. The author never checks its own work.
+- **Fewer fix rounds (RE-Wizard, owner 7 December 2026).** (1) Writers self-check before hand-in against
+  [the common mistakes checklist](dev/COMMON_MISTAKES.md) and run the checker's likely attacks on their own work
+  (hostile input, every safety rule, "can any verdict or log say PASS wrongly?"); add to that list any mistake
+  made twice or any extremely costly one. (2) A checker attaches the fix for a small finding (a few lines, no
+  design change) as a patch or separate fix commit; the re-check is a delta check of that diff only. (3) Every
+  re-check reads only the fix commits against the findings. (4) Core items expected to take over 2 hours get a
+  short design check of the plan before writing. Checking depth stays as above.
+- **Check packet.** Every writer hands in a packet: changed files and functions, claims, runs with log paths and
+  the log's actual OK or FAILED line, and anything still to run. The checker reads the packet and the changed
+  lines, reuses recorded runs and spends its own effort on probes.
 - **Parallel writers, inside one feature too.** Never give one writer a feature that splits into independent parts.
   Fix the joining interface first, split by file ownership (for example a third-party tool build, each command, the
   runner changes), and start one writer per part at the same time, each with its own tests. A checker starts on each
   part as it lands, then one short check covers the joined result. (One writer doing three parts in turn took
   about 1 h 45 min where three writers take about 40 min.)
-- **Waves.** Plan work in waves of normal size (a few hours). Agents cannot start agents, so the coordinator starts
-  every writer and checker: all writers at once, then all checks (related small items share one checker), then one
-  round of fixes and one delta check. A wave manager agent runs the mechanical chains (collect, release, PC jobs)
-  and small fixes, absorbs the scheduled waits and completion notices, and sends the coordinator a ready brief when
-  a writer or checker is needed; otherwise it reports once, at wave end. Batching never delays finding a problem: a failed
-  pre-flight, release or real PC job, or a check verdict that is not a pass, is reported at once (cause, fix under
-  way, effect on the plan), except an error the manager fixes itself (no checker needed, plan moved by under about
-  30 minutes), which goes in its end-of-wave report. The owner hears at wave end, on a decision, on a change to
-  the plan or a time estimate, or when he asks.
-- **One short report per task.** One final report: tables, counts and the first failure; details in named files,
-  not pasted. A message during the task only for a real blocker or a question, never a repeat: every message or
-  notice wakes the coordinator and costs a full-context request.
+- **Waves, and one wake per group.** Plan work in waves of normal size (a few hours). Where the platform runs
+  multi-agent workflows, every task needing more than one agent runs as one workflow with its write, check, fix
+  and integration steps built in, so it ends with the work done, not a question; tasks of similar length share one
+  workflow so the coordinator wakes once, and work that unblocks other work gets its own group. Without a workflow
+  runner, the coordinator starts every writer and checker: all writers at once, then all checks (related small
+  items share one checker), then one round of fixes and one delta check. A wave manager agent runs the mechanical
+  chains and small fixes, absorbs waits and completion notices, and reports once at wave end. At every wake, do
+  all ready work at once (launch, integrate, record). Batching never delays finding a problem: a failed run or a
+  check verdict that is not a pass is reported at once (cause, fix under way, effect on the plan), except an error
+  the manager fixes itself (no checker needed, plan moved by under about 30 minutes), which goes in its
+  end-of-wave report. The owner hears at wave end, on a decision, on a change to the plan or a time estimate, or
+  when he asks.
+- **One short report per task.** One final report of at most about 10 lines: tables, counts and the first
+  failure; details in named files, not pasted. A message during the task only for a real blocker or a question,
+  never a repeat: every message or notice wakes the coordinator and costs a full-context request.
 - **Few scheduled check-ins.** Only where nobody else is waiting, set once for the expected finish time, never at
   short intervals; a routine check-in that needs no live agent may be a fresh-session scheduled task.
+- **Never pad time estimates (owner, 27 November 2026).** Give the measured pace of the same kind of work, with
+  no safety margin or rounding up; writing and checking times separately; with no measurement, say so and give
+  the best direct estimate.
+- **Order of attention.** Major blockers first, then bottlenecks, then work that speeds development overall. This
+  is an order for attention, never a reason to pause or serialise independent work.
+- **Keep the machine and clone healthy.** Delete finished scratch folders and worktrees once their work is pushed
+  (full disks cost hours in RE-Wizard); use shallow, sparse or blob-filtered clones; never `reset`, `clean`,
+  `sparse-checkout` or switch branches in a clone that another process relies on.
+- **Hand off by context size.** When a coordinator's context passes about 300,000 tokens, or after a context
+  summary, hand off at the next clean stopping point through the existing handoff record (exact branches,
+  commits, files, owners, next steps and a ready-to-launch list of next agents). After any context summary,
+  re-read this section and the rules the next step touches before the next brief or decision.
 
 ## Third-party tools (owner decision, 11 November 2026)
 
