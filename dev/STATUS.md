@@ -16,3 +16,4 @@ CHECKS PENDING: verify_offline_install.py — real fresh Windows setup, executio
 CHECKS PENDING: package_beta.py — independent packaging review remains; the owner explicitly authorized a testing prerelease, not stable approval. Retained payload identity, installer and offline acceptance are required by the beta workflow.
 CHECKS PENDING: beta_release_request.json — explicit owner-testing scope and provenance record; does not authorize clearing any independent-review markers or publishing a stable release.
 CHECKS PENDING: COMMON_MISTAKES.md — new checklist adapted from RE-Wizard (7 December 2026); short independent review.
+CHECKS PENDING: HARNESS_DESIGN.md — design only (7 December 2026) for combining HA with the unattended session runner; independent design review needed (module boundaries, fence coverage, privacy of what is described); no implementation, HA remains PAUSED.
