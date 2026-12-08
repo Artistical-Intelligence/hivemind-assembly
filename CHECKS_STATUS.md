@@ -18,6 +18,7 @@ The owner additionally requested a single downloading/verifying/caching setup ex
 
 | Item | Folder | Waiting for |
 | --- | --- | --- |
+| 2026-12-08 Freehand lessons in the agent files (briefs by model tier, no short-interval polling, large documents converted once; documentation only) | `AGENTS.md`; `CLAUDE.md`; `CODEX.md`; `dev/COMMON_MISTAKES.md`; `dev/continuous_execution/test_continuation_contract.py` | CHECKS PENDING: short independent review (figures against the source, no gate weakened, nothing private) |
 | 2026-12-08 Harness design extended: AI supervisor lane, agent-hub features, Freehand lessons, decisions 12-18 (design only) | `dev/HARNESS_DESIGN.md` | CHECKS PENDING: independent design review (authority split between the AI supervisor and controller code, the cache arithmetic, nothing private, no copied code) |
 | 2026-12-08 agent-hub survey (read-only; documentation only) | `dev/surveys/AGENT_HUB_SURVEY.md` | CHECKS PENDING: short independent review (claims against the surveyed source, nothing private, no copied code) |
 | 2026-12-08 Owner decisions recorded (pause lifted for this chat, rule 10 literal, Claude scheduling, hourly team retired; documentation only) | `AGENTS.md`; `CLAUDE.md`; `dev/HARNESS_DESIGN.md`; `dev/continuous_execution/test_continuation_contract.py` | CHECKS PENDING: independent review that quotes are exact, the generated block and CHATGPT.md/PROCESS.md are untouched, security/privacy/review sentences of the retired sections stay in force. |

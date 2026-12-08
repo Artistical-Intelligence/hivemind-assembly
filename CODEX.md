@@ -69,6 +69,10 @@ warrants an exception for a task. A larger reasoning budget cannot make an unsui
 - Focused briefs: the applicable rule sections by path, the exact task, pinned source commits, input, output and
   permitted edit paths, dependencies, evidence requirements and completion criteria. Never replace source evidence
   with another agent's summary.
+- Brief by tier (`AGENTS.md`, "Scaffolding by model strength"; owner request, 8 December 2026): an Astra worker
+  gets a short brief (goal, paths, limits, done criteria, report form); Sol, Terra and Luna keep full step-by-step
+  briefs. A long prompt can by itself cause a false refusal of a harmless step. Never poll at short fixed
+  intervals; convert a large document to text once and search it.
 - Exclusive file ownership per worker; one existing coordinator; one integration and saving owner for shared
   records. Finish a dependency-complete slice before expanding it; name an owner for each blocker.
 - An independent checker is a separate agent from the writer being checked, with the sources and the draft but no

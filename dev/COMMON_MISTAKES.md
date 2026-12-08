@@ -5,7 +5,8 @@ lessons, and cost savings and apply it to HA."). Modelled on RE-Wizard's `Resear
 (owner decision of 7 December 2026: "Any mistake made more than once should be added. Or any that were extremely
 costly."). Pointers: `AGENTS.md` "Start here" item 3 and "Token use and workflow lessons", item "Fewer fix rounds"; `CLAUDE.md`;
 `CODEX.md`. Entries HA-14 to HA-25 were added the same day (owner: "I basically want all parts of the agents files
-that can be made generic to be on HA.").
+that can be made generic to be on HA."). Entries HA-26 to HA-29 (8 December, owner: "Also look into the lessons from
+freehand") are measured cases from an outside study, not mistakes made here.
 
 ## Purpose
 
@@ -28,7 +29,8 @@ Writers read this list once per task before hand-in. Checkers look for these mis
 ## Entries
 
 Entries HA-01 to HA-25 were learned in RE-Wizard (RE-Wizard ID in the Source column) and apply to HA work as well.
-Dates are 2026.
+HA-26 to HA-29 come from Microsoft's Freehand study (arXiv 2612.02442); rules in `AGENTS.md`, "Scaffolding by model
+strength". Dates are 2026.
 
 | ID | Date | What happened | Cost | Prevented by | Source |
 |---|---|---|---|---|---|
@@ -57,3 +59,7 @@ Dates are 2026.
 | HA-23 | 7 Dec | A queueing step refused its input only after a 25-minute lookup, twice, because needed file contents were missing locally. | Two 25-minute refused runs. | Tools check cheap preconditions first and refuse in seconds; fetch what the step needs before the long part. | RE-Wizard CM-24 |
 | HA-24 | 7 Dec | Links to files with underscores in the name were cut or shown as plain text on the owner's phone, twice in a row. | Two unusable links for the owner. | Test a link as the owner will open it; when unsure give a folder link plus the file path. | RE-Wizard CM-25 |
 | HA-25 | 7 Dec | A watch on a branch woke the coordinator each time its own workflows pushed that branch (six wakes); failing rows also woke one by one. | Six needless full-context wakes. | A tool that pushes a watched branch marks the new head as seen; grouped plans report failures together. | RE-Wizard "Own pushes woke the coordinator" |
+| HA-26 | 8 Dec | An agent under a fixed 30-second command timeout polled a long run 334 times. | $70.77 against $2.28 for one long wait. | Never poll at short fixed intervals: a blocking wait that returns when the run ends, in the fewest rounds the call bound allows; a long wait goes to a script or a watch. | Freehand, Terminal-Bench case |
+| HA-27 | 8 Dec | A large PDF was sent again with every model call. | $13.09 against $2.66 for the same score. | Convert a large document to text once, then search it and read slices. | Freehand, PDF case |
+| HA-28 | 8 Dec | A harmless task was refused in 10 of 10 runs under a system prompt of over 3,000 words; it passed 10 of 10 under about 200 words. | Ten lost runs; a false "the model will not do this". | Short briefs for frontier models; on a refusal of a harmless step, retry once with the short brief before rerouting. Never hide what the task is. | Freehand, refusal case |
+| HA-29 | 8 Dec | One level of scaffolding for every model: full presets cost frontier models 5.1 points and about twice the cost; removing them cost lower-tier models 5.1 to 6.7 points. | Lower scores and higher cost on both sides. | Brief by tier: short for frontier models, full step-by-step for lower tiers; change a tier only on our own measurement. | Freehand, main results |

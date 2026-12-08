@@ -14,7 +14,8 @@ Ultimately, HA is going to combine with my current REW runner and to form a new 
 3. **The common mistakes checklist:** [dev/COMMON_MISTAKES.md](dev/COMMON_MISTAKES.md), once per task before
    hand-in; checkers look for its entries first.
 4. **The harness design:** [dev/HARNESS_DESIGN.md](dev/HARNESS_DESIGN.md) (a design, checks pending), before any
-   work on sessions, lanes, accounts, watch and wakes, hand-off, the work queue or the combination with the runner.
+   work on sessions, lanes, accounts, watch and wakes, hand-off, the work queue, an AI supervisor, prompts and
+   briefs by model tier, or the combination with the runner.
 5. **Architecture and current state:** `dev/ARCHITECTURE.md`, `dev/ROADMAP.md`; open checks in `CHECKS_STATUS.md`
    and `QUEUE.md` (push-early rule 6 below).
 6. **Which instruction holds.** The newest dated owner decision wins over older text, wherever each stands, except
@@ -41,8 +42,10 @@ workforce, Workplace staffing, shift manager and bootstrapping are records (mark
 
 **Owner decisions, 7-8 December 2026.** Pause: "it is unpaused now, for this chat." (7 December, 19:24 ET; for that
 chat only, not in general; `dev/HARNESS_DESIGN.md` decision 1). Scheduling: "Use the newer Claude permissions."
-(`CLAUDE.md`, "Scheduling"). Push-early rule 10: "Yes, just interpret it literally for now. I don't remember why that
-rule exists." (see "Token use and workflow lessons").
+(`CLAUDE.md`, "Scheduling"). Push-early rule 10 is read literally (note under "Token use and workflow lessons").
+agent-hub and Freehand: "Look at this for HA. Some good features, and having an AI as the runner for other AI might
+be good. https://github.com/ichikuruma22-star/agent-hub  Also look into the lessons from freehand" (8 December;
+`dev/HARNESS_DESIGN.md` 3.10 to 3.12, design only; what applies now is "Scaffolding by model strength" below).
 
 ## Token use and workflow lessons (owner directive 11 November 2026; updated 7 December 2026)
 
@@ -75,7 +78,8 @@ the conversation so far. Cached, that is cheap per request, but it is most of th
   contexts, 40% of all use).** An agent's shell call never runs longer than 240 seconds. A longer run starts
   detached (`nohup <command> > LOG 2>&1 &`) with output to a log file, and is waited for in bounded rounds of at
   most 230 seconds each. After 10 such rounds on one run, the agent writes its resume note, reports
-  `WAITING: <run>` and stops; a script or a cheap waiting step takes over, never the writer.
+  `WAITING: <run>` and stops; a script or a cheap waiting step takes over, never the writer. (Why these numbers,
+  and when one long call is cheaper: `dev/HARNESS_DESIGN.md` 3.12.)
 - **Read slices.** Search first, then read only the matching lines: one function, one diff hunk, the first
   failure. Never print a whole log, listing or file, and never re-read a file just written.
 - **Tools before AI (owner, 2 December 2026: "use tools literally as much as possible").** A step done by hand
@@ -99,6 +103,28 @@ the conversation so far. Cached, that is cheap per request, but it is most of th
 - **Work that survives the session (owner, 2 December 2026).** Long deterministic work runs as a detached
   operating-system process with a log file, or as queued rows for the test host, never inside an agent or a
   foreground call, so it continues when the session or the usage ends.
+
+### Scaffolding by model strength (owner request, 8 December 2026)
+
+From Microsoft's Freehand (arXiv 2612.02442; microsoft.github.io/FreeHand): another team's benchmarks, not HA's own
+measurements. Design and arithmetic: `dev/HARNESS_DESIGN.md` 3.12.
+- **Brief by tier.** With little scaffolding, frontier models scored 5.1 points higher at 49% lower cost than under
+  their vendors' harnesses; lower-tier models scored 5.1 to 6.7 points lower. So a brief for a frontier-tier agent
+  (the provider file names the tiers) is short: the goal, the paths to read, the limits (files owned, what never to
+  do), the done criteria and the report form, with rules cited by path. No step list it does not need, no pasted
+  rule text, no repeated reminders. A lower-tier agent keeps its full step-by-step brief and checklists. Only
+  how-to text is cut: limits, ownership, safety, privacy and check rules stay in every brief.
+- **A long prompt can cause a false refusal.** In Freehand's test a harmless task was refused in 10 of 10 runs under
+  a system prompt of over 3,000 words and done in 10 of 10 under about 200 words. This matters for
+  reverse-engineering steps: keep the brief to the task and its plain context; when a harmless step is refused,
+  retry once with the short brief, then use the provider file's reroute. Never reword a task to hide what it is.
+- **Never poll at short fixed intervals.** A fixed 30-second timeout made one agent poll 334 times ($70.77) where a
+  single long wait cost $2.28. Wait in a blocking call that returns when the run ends, in the fewest rounds the
+  call bound allows ("Short calls" above); a long or unknown wait goes to a script or a watch.
+- **Convert a large document once.** Turn a PDF or other large document into a text file once, then search it and
+  read slices. Re-sending it with every call cost $13.09 against $2.66 for the same result.
+- **These files are a prompt too.** Add a rule only when it changes what an assistant does; prefer a script or a
+  controller check to a sentence; when adding a line, look for one to remove (`dev/HARNESS_DESIGN.md`, decision 17).
 
 ### Agents, waves and wakes
 

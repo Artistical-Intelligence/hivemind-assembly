@@ -59,7 +59,12 @@ equally well, take the cheapest.
 - Other kinds of subagent (a search agent to locate code, a planning agent for a design question) may be used
   where they fit; the limits above stay and a check stays independent of the writer.
 - If Fable 5.2 refuses a reverse-engineering or attack-style step on safety grounds, rerun that step with Opus 5.5
-  at high.
+  at high. If the brief was long, first retry once with a short one (next item).
+- **Briefs by tier (`AGENTS.md`, "Scaffolding by model strength"; owner request, 8 December 2026).** Opus 5.5 and
+  Fable 5.2 get the short brief: goal, paths, limits, done criteria, report form. Sonnet 5.5 and Haiku keep full
+  step-by-step briefs until HA's own measurement says otherwise (`dev/HARNESS_DESIGN.md`, decision 15). A long
+  prompt alone made a harmless task fail 10 of 10 runs in Freehand's test. The lines of checklist item 3 stay in
+  every brief, one short line each.
 - Parallel writers are the default (`AGENTS.md`, "Parallel writers"). Up to 20 agents at once. If an agent fails
   on a rate limit, resume it with its saved work rather than restarting it.
 
@@ -74,7 +79,8 @@ Every request re-sends the coordinator's whole context, so its own steps are the
    outside a workflow. An agent started inside a workflow starts fresh, so there the checker's attached patch is
    the default way to fix a small finding.
 3. Every brief says: shell calls under 240 seconds (an agent's cache lasts 5 minutes); never end a turn while your
-   own background work runs; never poll or sleep for things outside your own commands; send independent commands
+   own background work runs; never poll or sleep for things outside your own commands, and wait for your own runs
+   in the fewest, longest rounds the limit allows, never at short fixed intervals; send independent commands
    together; one final report of at most 10 lines with a check packet (changed files and functions, claims, runs,
    rows still to run); after about 120 tool calls, update the resume note at the next pushed commit and return
    `RELAY`. Stop an agent whose remaining work is no longer needed.
