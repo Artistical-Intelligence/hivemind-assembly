@@ -1,0 +1,1 @@
+CHECKS PENDING: AGENT_HUB_SURVEY.md — read-only survey of agent-hub (8 December 2026, Sonnet reader) for the harness design; short independent review needed (claims against the surveyed source, nothing private, no copied code).

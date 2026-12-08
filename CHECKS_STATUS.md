@@ -18,6 +18,7 @@ The owner additionally requested a single downloading/verifying/caching setup ex
 
 | Item | Folder | Waiting for |
 | --- | --- | --- |
+| 2026-12-08 agent-hub survey (read-only; documentation only) | `dev/surveys/AGENT_HUB_SURVEY.md` | CHECKS PENDING: short independent review (claims against the surveyed source, nothing private, no copied code) |
 | 2026-12-08 Owner decisions recorded (pause lifted for this chat, rule 10 literal, Claude scheduling, hourly team retired; documentation only) | `AGENTS.md`; `CLAUDE.md`; `dev/HARNESS_DESIGN.md`; `dev/continuous_execution/test_continuation_contract.py` | CHECKS PENDING: independent review that quotes are exact, the generated block and CHATGPT.md/PROCESS.md are untouched, security/privacy/review sentences of the retired sections stay in force. |
 | 2026-12-07 Agent files generalised from RE-Wizard (documentation only; HA remains paused) | `AGENTS.md`; `CLAUDE.md`; `CODEX.md`; `dev/COMMON_MISTAKES.md`; `dev/continuous_execution/test_continuation_contract.py` | CHECKS PENDING: independent review that each rule fits HA, no HA gate or pause is weakened, nothing private is included and no live obligation of the earlier text was dropped. |
 | 2026-12-07 Harness design: HA combined with the unattended session runner (design only; HA remains paused) | `dev/HARNESS_DESIGN.md` | CHECKS PENDING: independent design review (module boundaries, what the fences cover, migration order, nothing private described); owner decisions 1 to 11 in the document are open. |
