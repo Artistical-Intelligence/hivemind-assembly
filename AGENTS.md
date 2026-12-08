@@ -46,6 +46,9 @@ chat only, not in general; `dev/HARNESS_DESIGN.md` decision 1). Scheduling: "Use
 agent-hub and Freehand: "Look at this for HA. Some good features, and having an AI as the runner for other AI might
 be good. https://github.com/ichikuruma22-star/agent-hub  Also look into the lessons from freehand" (8 December;
 `dev/HARNESS_DESIGN.md` 3.10 to 3.12, design only; what applies now is "Scaffolding by model strength" below).
+His answers on that design, 8 December (decisions 12, 13, 15): the AI supervisor "should be optional with no shadow
+mode"; its model "Could be local or Frontier"; "Less generic harness instructions, sure. But they need to use data
+to back decisions."
 
 ## Token use and workflow lessons (owner directive 11 November 2026; updated 7 December 2026)
 
@@ -123,6 +126,11 @@ measurements. Design and arithmetic: `dev/HARNESS_DESIGN.md` 3.12.
   call bound allows ("Short calls" above); a long or unknown wait goes to a script or a watch.
 - **Convert a large document once.** Turn a PDF or other large document into a text file once, then search it and
   read slices. Re-sending it with every call cost $13.09 against $2.66 for the same result.
+- **Data backs each change (owner, 8 December 2026: "they need to use data to back decisions").** Less generic
+  instruction for frontier tiers is approved. A tier's brief form, a call bound or a hand-off point departs from
+  today's default only on HA's own records of the kind `dev/HARNESS_DESIGN.md` 3.12 names for that decision
+  (check verdicts, fix rounds, usage per accepted task, measured cache lifetime); with no data the default
+  stands, and the 240-second rule above is unchanged until its decision 16 is answered and measured.
 - **These files are a prompt too.** Add a rule only when it changes what an assistant does; prefer a script or a
   controller check to a sentence; when adding a line, look for one to remove (`dev/HARNESS_DESIGN.md`, decision 17).
 

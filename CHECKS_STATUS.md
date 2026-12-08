@@ -18,6 +18,8 @@ The owner additionally requested a single downloading/verifying/caching setup ex
 
 | Item | Folder | Waiting for |
 | --- | --- | --- |
+| 2026-12-08 Harness design, second revision: corrected from a map of the runner, Freehand shell-first lane and meter, machine care, decisions 12, 13, 15 answered, 14 and 16-18 reworded, 19 added (design only) | `dev/HARNESS_DESIGN.md`; `dev/STATUS.md` | CHECKS PENDING: independent design review (claims about the runner, nothing private, authority with one shell tool, the call-bound override rules) |
+| 2026-12-08 Owner answers to design decisions 12, 13, 15 in the agent file (documentation only) | `AGENTS.md`; `STATUS.md`; `CHECKS_STATUS.md` | CHECKS PENDING: short independent review (quotes exact, no gate weakened, nothing private) |
 | 2026-12-08 Freehand lessons in the agent files (briefs by model tier, no short-interval polling, large documents converted once; documentation only) | `AGENTS.md`; `CLAUDE.md`; `CODEX.md`; `dev/COMMON_MISTAKES.md`; `dev/continuous_execution/test_continuation_contract.py` | CHECKS PENDING: short independent review (figures against the source, no gate weakened, nothing private) |
 | 2026-12-08 Harness design extended: AI supervisor lane, agent-hub features, Freehand lessons, decisions 12-18 (design only) | `dev/HARNESS_DESIGN.md` | CHECKS PENDING: independent design review (authority split between the AI supervisor and controller code, the cache arithmetic, nothing private, no copied code) |
 | 2026-12-08 agent-hub survey (read-only; documentation only) | `dev/surveys/AGENT_HUB_SURVEY.md` | CHECKS PENDING: short independent review (claims against the surveyed source, nothing private, no copied code) |
