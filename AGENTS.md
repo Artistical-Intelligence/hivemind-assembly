@@ -27,6 +27,23 @@ Ultimately, HA is going to combine with my current REW runner and to form a new 
 8. **Handoffs name this list.** A handoff file, and the prompt of every handoff or scheduled session, lists items
    1 to 4 as first reading. A handoff that leaves one out is incomplete; the next session reads them anyway.
 
+**Old role -> what replaced it (owner, 8 December 2026).** The sections on the District Manager, hourly ChatGPT
+workforce, Workplace staffing, shift manager and bootstrapping are records (marker at the top of each).
+
+| Old role | What replaced it |
+|---|---|
+| District Manager | One coordinator session, running unattended under the runner |
+| Hourly workers | Agents launched by the coordinator, grouped into workflows with write, check, fix and integrate built in |
+| Hourly schedules and schedule shifting | The runner's watch: wakes only on a change, backup deadline at most 3 hours |
+| Delivery board | The handoff record plus pending marks and check reports |
+| Merge-on-pass by hourly workers | A release script that merges a checked branch, runs its tests and pushes |
+| Test executors | The test-host worker |
+
+**Owner decisions, 7-8 December 2026.** Pause: "it is unpaused now, for this chat." (7 December, 19:24 ET; for that
+chat only, not in general; `dev/HARNESS_DESIGN.md` decision 1). Scheduling: "Use the newer Claude permissions."
+(`CLAUDE.md`, "Scheduling"). Push-early rule 10: "Yes, just interpret it literally for now. I don't remember why that
+rule exists." (see "Token use and workflow lessons").
+
 ## Token use and workflow lessons (owner directive 11 November 2026; updated 7 December 2026)
 
 Owner, 7 December 2026: "Look at RE-Wiz's agents files and take what is applicable in terms of workflows, lessons,
@@ -40,6 +57,12 @@ Names used here: the **coordinator** plans and launches; a **writer** writes; a 
 write; a **wave manager** runs mechanical chains and waits; a **test host** is a machine that runs queued tests
 without an assistant; the **work queue** holds the rows it runs; a **runner** is a program that keeps a session
 working unattended (`dev/HARNESS_DESIGN.md`). Where HA has no such part yet, the rule applies once it exists.
+
+**Owner note on push-early rule 10, 8 December 2026.** Owner: "Yes, just interpret it literally for now. I don't
+remember why that rule exists." Read literally, rule 10 ("Do not add operational performance records for these
+practices") covers only records about the push-early/check practice itself. Usage, token and cost records of the
+harness and its sessions (a token log, a usage report, a progress-estimate table) are allowed. The generated block
+is unchanged.
 
 ### Cost basics
 
@@ -267,7 +290,8 @@ For any part that updates itself on a user's machine (a runner, a test-host work
 Not taken over from RE-Wizard, because HA's own rules differ or the owner has not decided (see
 `dev/HARNESS_DESIGN.md`, open decisions): its rule on using outside code (private places only); keeping unfinished
 work off `main` (HA pushes at once with pending marks); the patch lane that releases before the independent check
-(push-early rule 5); usage and token logs (push-early rule 10); its standing scheduling permission.
+(push-early rule 5). Allowed since 8 December 2026: usage and token logs, a usage report and a progress-estimate table
+(rule 10 read literally, note above); Claude scheduling (`CLAUDE.md`, "Scheduling").
 
 ## Untrusted third-party text (generalised from RE-Wizard's rule of 6 November 2026)
 
@@ -309,6 +333,8 @@ unverified binary.
 
 ## Current scope and delivery structure (owner update, 9 November 2026)
 
+**Marker, 8 December 2026 (owner).** The continuously scheduled, low-intelligence hourly team is retired as a way of working. Owner: "The part that was deprecated was the ability to have infinite Claude web usage through scheduling. That has now changed. The hourly team would previously run continuously with low intelligence for small edits." This section is a record, except its security, privacy, source-access and independent-review sentences, which stay in force. ChatGPT Chat Mode stays available as one route the harness can send sessions through. See the table "Old role -> what replaced it" under "Start here".
+
 **HA development remains PAUSED.** This update authorizes documentation maintenance
 only, not engineering, tests, builds, GitHub Actions, releases, staffing or
 schedules. Older priorities, rosters and handoffs are historical evidence, not
@@ -317,6 +343,8 @@ authority to restart work. No other project's phase or permissions are adopted.
 
 
 ### Immediate District Manager review-and-apply handoff (owner directive, 9 November 2026)
+
+**Marker, 8 December 2026 (owner).** The continuously scheduled, low-intelligence hourly team is retired as a way of working. Owner: "The part that was deprecated was the ability to have infinite Claude web usage through scheduling. That has now changed. The hourly team would previously run continuously with low intelligence for small edits." This section is a record, except its security, privacy, source-access and independent-review sentences, which stay in force. ChatGPT Chat Mode stays available as one route the harness can send sessions through. See the table "Old role -> what replaced it" under "Start here".
 
 This standing rule applies to Hivemind Assembly as well as RE-Wizard. When the
 owner asks any assistant, chat, worker or other authorized surface to create,
@@ -381,6 +409,8 @@ provider/surface, source-access, ownership, preservation and review boundaries:
   cadence outside authority or restart HA while paused.
 
 ### November 11 synchronized bootstrap protocol (instructions only)
+
+**Marker, 8 December 2026 (owner).** The continuously scheduled, low-intelligence hourly team is retired as a way of working. Owner: "The part that was deprecated was the ability to have infinite Claude web usage through scheduling. That has now changed. The hourly team would previously run continuously with low intelligence for small edits." This section is a record, except its security, privacy, source-access and independent-review sentences, which stay in force. ChatGPT Chat Mode stays available as one route the harness can send sessions through. See the table "Old role -> what replaced it" under "Start here".
 
 **HA development remains PAUSED.** These rules are recorded for future owner-authorized HA team use. They do not resume engineering, enable/retask any schedule, start tests, grant cross-project access or activate Actions. For an active RE-Wizard scheduled team, the board named below is its own private repository board, never an HA-owned file. HA must establish its authorized own board before unpausing; no cross-project write is implied.
 
@@ -738,15 +768,15 @@ notice does not remove them or impose the Chat Mode workflow elsewhere.
 
 ## Workplace organization (permanent owner directive, November 5, 2026)
 
-**Note, 7 December 2026 (not a change of these rules).** In RE-Wizard the owner retired the hourly Chat Mode worker
-structure on 28 November 2026 and said on 1 December 2026 that the District Manager and hourly AI worker roles no
-longer exist. He has not said this for HA. Until he does (`dev/HARNESS_DESIGN.md`, open decision 5), the District
-Manager, Workplace, bootstrap and Chat Mode sections of this file stay as written and stay paused with HA: do not
-treat them as retired, and do not start them.
+**Marker, 8 December 2026 (owner).** The continuously scheduled, low-intelligence hourly team is retired as a way of working. Owner: "The part that was deprecated was the ability to have infinite Claude web usage through scheduling. That has now changed. The hourly team would previously run continuously with low intelligence for small edits." This section is a record, except its security, privacy, source-access and independent-review sentences, which stay in force. ChatGPT Chat Mode stays available as one route the harness can send sessions through. See the table "Old role -> what replaced it" under "Start here".
+
+**Note, 7-8 December 2026.** In RE-Wizard the owner retired the hourly Chat Mode worker structure on 28 November 2026 and said on 1 December 2026 that the District Manager and hourly AI worker roles no longer exist. On 8 December 2026 he said the structure "still kind of exists" and then that the continuously scheduled hourly team is retired as a way of working (marker above and table under "Start here"). Nothing here is started or restarted by this note.
 
 For owner-authorized **ChatGPT Chat Mode scheduled engineering**, read `dev/continuous_execution/workplace/WORKPLACE_POLICY.md`, `org_chart.json`, `job_openings.json`, and `STAFFING_STATUS.md`. **Workplace** is the permanent project-staffing structure: an org chart retains every desired position, and a job opening tracks each unfilled role. The single owner-level **District Manager** performs the full previous HA and RE-Wizard Shift Manager job and continuously recruits safely released existing workers for open project positions. There is no separate HA Shift Manager role; the existing former manager's hourly seat now belongs to a distinct HA browser transport engineer. Work/Codex/Claude/API routing rules, all worker-owned source boundaries and independent review are unchanged. Do not place private RE-Wizard task IDs/code/claims into this public HA repository.
 
 ## Pre-provisioned Chat Mode coordination (Nov 2026)
+
+**Marker, 8 December 2026 (owner).** The continuously scheduled, low-intelligence hourly team is retired as a way of working. Owner: "The part that was deprecated was the ability to have infinite Claude web usage through scheduling. That has now changed. The hourly team would previously run continuously with low intelligence for small edits." This section is a record, except its security, privacy, source-access and independent-review sentences, which stay in force. ChatGPT Chat Mode stays available as one route the harness can send sessions through. See the table "Old role -> what replaced it" under "Start here".
 
 **Only when the configured execution route is explicitly ChatGPT Chat Mode:**
 read [CHATGPT.md](CHATGPT.md),

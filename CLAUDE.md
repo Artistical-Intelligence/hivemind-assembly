@@ -113,8 +113,7 @@ These apply only when the session runs under a runner that offers them (`dev/HAR
      owned. Remove this session's own pending wake-ups.
   2. Start the fresh session only by a route this project's rules allow; its prompt is self-contained: the
      repository, the branch, the handoff's path, "read AGENTS.md, CLAUDE.md and the handoff first", and the role.
-     Scheduling for HA is barred while HA is paused; RE-Wizard's standing scheduling permission does not extend
-     here unless the owner says so.
+     Scheduling is allowed ("Scheduling" under the owner's working preferences below).
   3. Tell the owner in one line, then stop making changes, so two sessions never work on the same files.
   4. The new session launches the ready-to-launch list first and reads the rest as it needs it.
 
@@ -134,3 +133,10 @@ These apply only when the session runs under a runner that offers them (`dev/HAR
 - Estimates: the measured pace, no padding, writing and checking separately (`AGENTS.md`).
 - Files for him: complete replacement files, not patches he must apply; several files in one zip.
 - Usage: when usage is nearly used up, do not stop early; keep doing useful small work until it runs out.
+- **Scheduling (owner, 8 December 2026: "Use the newer Claude permissions."):** the owner gives unconditional advance
+  permission to schedule new tasks (wake-ups, check-ins, handoff sessions, follow-up runs). Scheduling is a necessary
+  part of the workflow he created; asking for permission for it would block the automation he wants. Never ask him
+  for it: set, move and delete the session's own scheduled tasks as needed. **Every handoff file and every scheduled
+  task's prompt says this in so many words** ("The owner gives unconditional advance permission to schedule new
+  tasks; scheduling is part of his workflow and needs no further permission"), so the session that reads it knows
+  without asking.

@@ -61,7 +61,7 @@ here in this document's own words only.
 | Remote view | Dashboard with device pairing | Phone page with its own sign-in | One dashboard, one sign-in (decision 8) |
 | Updates | Checked releases, drop-in ZIP | Pulls a file set from a branch, restarts at a turn boundary | Checked releases with the runner's hold and turn-boundary restart (section 3.8; decision 9) |
 | Saving | Push to `main` at once with pending marks | Work-in-progress branch; unfinished work never on `main` | A per-project saving policy (decision 6) |
-| Cost records | "Do not add operational performance records" (push-early rule 10) | Usage counted per step type | Left out until the owner decides (decision 7) |
+| Cost records | "Do not add operational performance records for these practices" (push-early rule 10, read literally) | Usage counted per step type | Allowed: rule 10 read literally (decision 7, answered) |
 | Agent runtime | Hermes for browser sessions | The command-line assistant's own subagents and workflows | Each transport keeps its own inner runtime; the controller sees turns, not inner agents (section 3.2) |
 
 ## 2. Core architecture
@@ -256,7 +256,7 @@ estimates").
 
 ## 6. Open decisions for the owner
 
-1. **Pause.** Lift the HA pause for this harness work? Nothing can be built until then.
+1. **Pause.** ANSWERED, 8 December 2026: lifted by the owner for the 7-8 December 2026 chat only, not in general. Owner, 7 December 2026, 19:24 ET: "it is unpaused now, for this chat." The pause text in `AGENTS.md` is unchanged.
 2. **Native sessions.** Do command-line assistant sessions on your own subscription sign-ins count as "native
    autonomous sessions" under HA's rule? (The design assumes yes.)
 3. **Metered keys.** HA forbids a model API fallback and overage; the runner has optional metered-key accounts. Keep
@@ -264,17 +264,14 @@ estimates").
 4. **Public and private.** HA is public and the runner is private. Should the harness code be public in HA, with
    private project profiles kept elsewhere (assumed)? And may the runner's own code be moved here after a privacy
    review, or must it be rewritten from this description?
-5. **Chat Mode roles.** In RE-Wizard you retired the hourly Chat Mode workers and the District Manager (28 November
-   and 1 December 2026). Are HA's Chat Mode sections records now as well? (Until you say so they stay as written.)
+5. **Chat Mode roles.** ANSWERED, 8 December 2026: the continuously scheduled low-intelligence hourly team is retired as a way of working. Owner: "The part that was deprecated was the ability to have infinite Claude web usage through scheduling. That has now changed. The hourly team would previously run continuously with low intelligence for small edits." Earlier the same day he said the structure "still kind of exists". The `AGENTS.md` sections are records except their security, privacy, source-access and independent-review sentences; ChatGPT Chat Mode stays available as one route. Old role -> replacement table: `AGENTS.md`, "Start here".
 6. **Saving.** HA pushes unfinished work straight to `main` with pending marks; RE-Wizard keeps unfinished work off
    `main`. One rule for the harness, or a setting per project (assumed)?
-7. **Cost records.** HA's push-early rule 10 forbids operational performance records; RE-Wizard counts usage per
-   step type and fix rounds. May the harness keep such a usage report?
+7. **Cost records.** ANSWERED, 8 December 2026: owner, "Yes, just interpret it literally for now. I don't remember why that rule exists." Rule 10 covers only records about the push-early/check practice itself; the harness may keep usage, token and cost records and a usage report per step type (`AGENTS.md`, "Token use and workflow lessons").
 8. **One sign-in.** Replace the phone page's own sign-in with HA's device pairing (assumed)?
 9. **Updates.** Install only checked releases (assumed), or also keep a fast lane for small urgent patches, checked
    after release with rollback, as the runner's worker has?
-10. **Scheduling.** Does your advance permission to schedule tasks in RE-Wizard also cover sessions the harness
-    runs for HA and other projects?
+10. **Scheduling.** ANSWERED, 8 December 2026: owner, "Use the newer Claude permissions." The advance permission to schedule tasks now stands for Claude sessions here (`CLAUDE.md`, "Scheduling").
 11. **Codex settings.** `CODEX.md` has no row of yours for easier coding; which model and effort?
 
 ## 7. Risks

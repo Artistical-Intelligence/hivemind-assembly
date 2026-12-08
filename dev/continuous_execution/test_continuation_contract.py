@@ -14,7 +14,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 PROCESS_PATH = ROOT / "dev" / "continuous_execution" / "PROCESS.md"
-CLAUDE_BASELINE_BLOB = "ec4999f32c73df42b273e9ac8f117c44359928d9"  # owner-authorized Claude settings, 7 December 2026
+CLAUDE_BASELINE_BLOB = "9cfea4f301ccb349e04f6d93938b8a52ad48ef60"  # owner-authorized Claude settings, 7 December 2026
 
 
 class InstructionContract(unittest.TestCase):
