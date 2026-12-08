@@ -1,3 +1,4 @@
+CHECKS PENDING: HARNESS_DESIGN.md — 8 December 2026 additions (3.10 AI supervisor lane, 3.11 agent-hub features, 3.12 scaffolding by model strength and the call-bound arithmetic, decisions 12-18); independent design review needed (authority split, the cache arithmetic, nothing private, no copied code). Design only.
 CHECKS PENDING: HARNESS_DESIGN.md — 8 December 2026 owner answers to decisions 1, 5, 7, 10 recorded; independent review pending.
 CHECKS PENDING: online_installer.iss; build_online_installer.py; verify_online_installer.py; online_installer_request.json; ONLINE_INSTALLER.md — owner-authorized packaging-only beta; compiled Windows acceptance required, independent source review remains open.
 CHECKS PENDING: ingest_automation.py — embedded donor integration and independent review.
